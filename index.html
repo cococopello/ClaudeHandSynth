@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Synth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="camera-container">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="overlay"></canvas>
+            <div id="params-display">
+                <div class="param" id="param-cutoff">
+                    <span class="param-label">CUT-OFF</span>
+                    <span class="param-value">0</span>
+                    <span class="param-unit">Hz</span>
+                </div>
+                <div class="param" id="param-peak">
+                    <span class="param-label">PEAK</span>
+                    <span class="param-value">0</span>
+                    <span class="param-unit">Q</span>
+                </div>
+                <div class="param" id="param-lfo">
+                    <span class="param-label">LFO RATE</span>
+                    <span class="param-value">0</span>
+                    <span class="param-unit">Hz</span>
+                </div>
+                <div class="param" id="param-attack">
+                    <span class="param-label">ATTACK</span>
+                    <span class="param-value">0</span>
+                    <span class="param-unit">ms</span>
+                </div>
+            </div>
+            <div id="start-overlay">
+                <button id="start-btn">INICIAR SYNTH</button>
+                <p>Permite acceso a la c&aacute;mara y muestra ambas manos</p>
+            </div>
+        </div>
+        <div id="waveform-container">
+            <canvas id="waveform"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

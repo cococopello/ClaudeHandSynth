@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0f;
+    color: #e0e0e0;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+#camera-container {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #000;
+}
+
+#video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1);
+}
+
+#params-display {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.param {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(0, 255, 170, 0.3);
+    border-radius: 8px;
+    padding: 8px 14px;
+    text-align: center;
+    min-width: 100px;
+    backdrop-filter: blur(4px);
+}
+
+.param-label {
+    display: block;
+    font-size: 10px;
+    color: #00ffaa;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+.param-value {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.param-unit {
+    display: block;
+    font-size: 9px;
+    color: #888;
+    margin-top: 2px;
+}
+
+#start-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 20;
+}
+
+#start-overlay.hidden {
+    display: none;
+}
+
+#start-btn {
+    background: linear-gradient(135deg, #00ffaa, #00aaff);
+    color: #000;
+    border: none;
+    padding: 18px 48px;
+    font-size: 20px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 4px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 170, 0.5);
+}
+
+#start-overlay p {
+    margin-top: 16px;
+    color: #888;
+    font-size: 13px;
+}
+
+#waveform-container {
+    height: 130px;
+    background: #0d0d14;
+    border-top: 1px solid rgba(0, 255, 170, 0.2);
+    position: relative;
+}
+
+#waveform {
+    width: 100%;
+    height: 100%;
+}
